@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a1424">
+<title>AI Insurance 2077 — NeoShield</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 상단 HUD ===== -->
+  <header id="hud">
+    <div class="hud-brand">
+      <span id="brand-logo"></span>
+      <div class="brand-text">
+        <strong>NeoShield</strong>
+        <small id="hud-region">네오 시티 변두리</small>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat" title="크레딧">
+        <svg class="ic" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="9"/></g></svg>
+        <span id="hud-credits">0</span><i>C</i>
+      </div>
+      <div class="stat" title="고객 수">
+        <span class="dot c1"></span><span id="hud-customers">0</span><i>명</i>
+      </div>
+      <div class="stat" title="연구 포인트">
+        <span class="dot c2"></span><span id="hud-research">0</span><i>RP</i>
+      </div>
+      <div class="stat trust" title="고객 신뢰도">
+        <span id="hud-trust">0%</span>
+        <div class="trust-bar"><div id="trust-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-ctrl">
+      <button id="btn-pause" title="일시정지">❚❚</button>
+      <button id="btn-speed" title="속도">1×</button>
+      <button id="btn-mute" title="소리">🔊</button>
+      <button id="btn-reset" title="새 게임">⟲</button>
+      <button id="btn-panel" title="패널">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== 단계 진행 바 ===== -->
+  <div id="stagebar">
+    <span id="hud-stage-name">LV.1 작은 AI 보험회사</span>
+    <div class="sb-track"><div id="stage-progress"></div></div>
+    <span id="stage-goal">0 / 120 고객</span>
+  </div>
+
+  <!-- ===== 본문 ===== -->
+  <main id="main">
+    <!-- 도시 스테이지 -->
+    <section id="stage">
+      <div id="city-layer" class="city-layer"></div>
+      <div class="grid-floor"></div>
+      <div id="crowd" class="crowd"></div>
+      <div id="stage-fx" class="stage-fx"></div>
+      <div class="scan"></div>
+    </section>
+
+    <!-- 사이드 패널 -->
+    <aside id="sidebar">
+      <nav class="tabs">
+        <button class="tab active" data-tab="customers">고객·상품</button>
+        <button class="tab" data-tab="research">연구</button>
+        <button class="tab" data-tab="stats">통계</button>
+      </nav>
+      <div class="panels">
+        <div id="panel-customers" class="panel active"></div>
+        <div id="panel-research" class="panel"></div>
+        <div id="panel-stats" class="panel"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 토스트 / 모달 -->
+  <div id="toasts"></div>
+  <div id="modal" class="modal-overlay"><div id="modal-box" class="modal-box"></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/svg.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

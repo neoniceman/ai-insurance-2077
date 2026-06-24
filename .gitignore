@@ -1,0 +1,8 @@
+# 로컬 개발/프리뷰 전용 (게임 실행과 무관)
+.claude/
+*.log
+/tmp/
+
+# OS
+.DS_Store
+Thumbs.db

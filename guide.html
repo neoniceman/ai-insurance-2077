@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1424">
+<title>게임 안내 — AI Insurance 2077</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ----- 가이드 전용 스타일 (style.css 변수 재사용) ----- */
+html,body{overflow-x:hidden;overflow-y:auto;height:auto;min-height:100%}
+html{background:
+  radial-gradient(1200px 600px at 70% -5%,rgba(57,230,255,.14),transparent),
+  radial-gradient(900px 500px at 10% 100%,rgba(180,140,255,.14),transparent),
+  linear-gradient(160deg,var(--bg0),var(--bg1) 60%,var(--bg2)) fixed}
+body{background:none}
+#guide{max-width:920px;margin:0 auto;padding:0 18px 80px}
+
+/* 히어로 */
+.g-hero{position:relative;text-align:center;padding:46px 16px 36px;margin-bottom:8px;
+  border-radius:0 0 26px 26px;overflow:hidden;border:1px solid var(--line);border-top:none}
+#g-sky{position:absolute;inset:0;z-index:0;opacity:.85}
+#g-sky .city{width:100%;height:100%}
+.g-hero::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(12,23,48,.35),rgba(12,23,48,.92))}
+.g-hero>*{position:relative;z-index:2}
+.g-hero .logo{width:64px;height:64px;animation:bob 3s ease-in-out infinite}
+.g-hero h1{font-size:32px;letter-spacing:1px;margin-top:8px}
+.g-hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.g-hero .sub{color:var(--cyan);font-weight:700;margin-top:2px}
+.g-play{display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  padding:13px 30px;border-radius:30px;font-weight:800;font-size:15px;text-decoration:none;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));color:#06223a;
+  box-shadow:0 8px 24px rgba(57,230,255,.35);transition:.15s}
+.g-play:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(57,230,255,.5)}
+
+/* 섹션 */
+.g-sec{margin-top:34px}
+.g-sec>h2{font-size:20px;display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.g-sec>h2 .num{display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:9px;font-size:14px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06223a}
+.g-sec>.lead{color:var(--dim);font-size:13.5px;line-height:1.7;margin-bottom:16px}
+
+/* 스토리 */
+.g-lore{background:rgba(10,22,46,.5);border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;font-size:14px;line-height:1.85;color:#cfe0f7}
+.g-lore b{color:var(--cyan)}
+
+/* 플레이 루프 */
+.g-loop{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center}
+.g-loop .step{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:30px;
+  background:rgba(30,58,114,.5);border:1px solid var(--line);font-weight:700;font-size:13px}
+.g-loop .step b{display:inline-flex;width:22px;height:22px;border-radius:50%;
+  align-items:center;justify-content:center;background:var(--cyan);color:#06223a;font-size:12px}
+.g-loop .arrow{color:var(--violet);font-size:18px;font-weight:800}
+
+/* 공통 그리드 */
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+
+/* 고객 카드 */
+.gcard{background:rgba(10,22,46,.55);border:1px solid var(--line);border-radius:16px;
+  padding:16px;position:relative;overflow:hidden}
+.gcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);
+  box-shadow:0 0 12px var(--accent)}
+.gc-char{width:54px;height:62px;margin:0 auto 6px}
+.gc-char .char{width:100%;height:100%}
+.gc-name{font-weight:800;font-size:15px;text-align:center}
+.gc-lock{display:block;font-size:10px;color:var(--accent);font-weight:700;margin-top:2px}
+.gc-desc{font-size:12px;color:var(--dim);text-align:center;line-height:1.5;margin:8px 0}
+.gc-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:10px}
+.gc-tags span{font-size:10px;background:rgba(57,230,255,.12);color:var(--cyan);
+  padding:2px 8px;border-radius:8px;border:1px solid var(--line)}
+.gc-stats{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.gc-stats div{text-align:center;flex:1}
+.gc-stats b{display:block;font-size:14px;color:var(--txt)}
+.gc-stats i{font-size:9.5px;color:var(--dim);font-style:normal}
+
+/* 사고 */
+.gacc{background:rgba(10,22,46,.55);border:1px solid var(--line);border-radius:16px;padding:14px}
+.gacc-head{font-weight:800;font-size:14px;color:var(--accent);margin-bottom:10px}
+.gacc-list{display:flex;flex-direction:column;gap:7px}
+.gacc-item{display:flex;align-items:center;gap:9px;font-size:13px}
+.gacc-item .ic{width:22px;height:22px;color:var(--accent);flex:none}
+
+/* 연구 */
+.gres{display:flex;gap:12px;background:rgba(10,22,46,.5);border:1px solid var(--line);
+  border-radius:14px;padding:13px}
+.gres-ic{flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;background:rgba(180,140,255,.14);color:var(--violet)}
+.gres-ic .ic{width:24px;height:24px}
+.gres-name{font-weight:800;font-size:14px;margin-bottom:3px}
+.gres-cost{font-size:11px;color:var(--amber);font-weight:700}
+.gres-body p{font-size:12px;color:var(--dim);line-height:1.5}
+
+/* 단계 */
+.gstage{display:flex;gap:14px;align-items:center;background:rgba(10,22,46,.5);
+  border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.gst-lv{flex:none;width:52px;height:52px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-weight:900;font-size:15px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06223a}
+.gst-name{font-weight:800;font-size:15px}
+.gst-region{font-size:12px;color:var(--cyan)}
+.gst-need{font-size:11.5px;color:var(--dim);margin-top:2px}
+
+/* 엔딩 */
+.g-endings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gend{border-radius:16px;padding:16px;text-align:center;border:1px solid var(--line);
+  background:rgba(10,22,46,.5)}
+.gend .tag{font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:14px;
+  display:inline-block;margin-bottom:6px}
+.gend h3{font-size:15px;margin-bottom:6px}
+.gend p{font-size:12px;color:var(--dim);line-height:1.55}
+.gend.bad .tag{background:rgba(255,90,110,.18);color:var(--red)}
+.gend.normal .tag{background:rgba(57,230,255,.18);color:var(--cyan)}
+.gend.good .tag{background:rgba(180,140,255,.18);color:var(--violet)}
+.gend.true .tag{background:rgba(255,210,61,.18);color:var(--amber)}
+.gend.true{border-color:var(--amber);box-shadow:0 0 24px rgba(255,210,61,.18)}
+
+/* 조작 팁 */
+.g-tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.gtip{background:rgba(10,22,46,.5);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gtip h4{font-size:14px;margin-bottom:5px;color:var(--cyan)}
+.gtip p{font-size:12.5px;color:var(--dim);line-height:1.6}
+
+/* 하단 시작 버튼 */
+.g-foot{text-align:center;margin-top:46px}
+
+/* 상단 고정 바 */
+.g-topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px;background:rgba(12,23,48,.82);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.g-topbar .brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.g-topbar .brand .logo{width:28px;height:28px}
+.g-topbar a.back{font-size:13px;color:var(--cyan);text-decoration:none;font-weight:700;
+  padding:7px 16px;border-radius:20px;border:1px solid var(--line);background:rgba(30,58,114,.5)}
+.g-topbar a.back:hover{background:var(--cyan);color:#06223a}
+
+@media(max-width:480px){
+  .g-hero h1{font-size:26px}
+  .g-loop{gap:6px}
+  .g-loop .step{padding:8px 12px;font-size:12px}
+  .g-loop .arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="g-topbar">
+  <span class="brand"><span id="g-logo-top"></span>NeoShield · 게임 안내</span>
+  <a class="back" href="index.html">← 게임으로</a>
+</div>
+
+<div id="guide">
+
+  <!-- 히어로 -->
+  <div class="g-hero">
+    <div id="g-sky"></div>
+    <span id="g-logo"></span>
+    <h1>AI Insurance <span>2077</span></h1>
+    <div class="sub">NeoShield Insurance · 최고 AI 운영자 안내서</div>
+    <a class="g-play" href="index.html">▶ 게임 시작하기</a>
+  </div>
+
+  <!-- 1. 스토리 -->
+  <section class="g-sec">
+    <h2><span class="num">1</span>세계관</h2>
+    <div class="g-lore">
+      서기 <b>2077년</b>. 지구와 화성, 달, 그리고 우주정거장이 하나의 생활권으로 연결된 시대.<br>
+      인간과 AI가 공존하며, 대부분의 기업은 AI가 운영합니다. 보험사 역시 마찬가지죠.<br><br>
+      당신은 미래 보험회사 <b>「NeoShield Insurance」</b>의 <b>최고 AI 운영자</b>입니다.<br>
+      도시의 위험을 예측하고, 고객을 보호하며, 작은 보험회사를 <b>은하 최대 보험 네트워크</b>로
+      키워야 합니다. 그리고 언젠가 찾아올 초거대 AI의 폭주 —
+      <b>Singularity Crisis</b> 로부터 전 우주 시민을 지켜내세요.
+    </div>
+  </section>
+
+  <!-- 2. 게임 방법 -->
+  <section class="g-sec">
+    <h2><span class="num">2</span>게임 진행 방식</h2>
+    <p class="lead">아래 순환 구조를 반복하며 회사를 키웁니다. 매 <b>사이클</b>마다 고객에게서
+      보험료가 들어오고, 일부 고객에게 사고가 발생해 보상금이 빠져나갑니다.
+      <b>받는 보험료 &gt; 나가는 보상금</b> 이 되도록 운영하는 것이 핵심입니다.</p>
+    <div class="g-loop">
+      <div class="step"><b>1</b>고객 확보</div><span class="arrow">→</span>
+      <div class="step"><b>2</b>상품·보험료 결정</div><span class="arrow">→</span>
+      <div class="step"><b>3</b>위험도 분석</div><span class="arrow">→</span>
+      <div class="step"><b>4</b>사고 발생</div><span class="arrow">→</span>
+      <div class="step"><b>5</b>보상 처리</div><span class="arrow">→</span>
+      <div class="step"><b>6</b>회사 성장</div><span class="arrow">→</span>
+      <div class="step"><b>7</b>신규 지역 진출</div>
+    </div>
+  </section>
+
+  <!-- 3. 고객 -->
+  <section class="g-sec">
+    <h2><span class="num">3</span>고객 종류</h2>
+    <p class="lead">고객마다 <b>사고 확률·평균 보상금·보험료</b>가 다릅니다.
+      상위 고객일수록 가입비는 크지만 사고 시 손해도 큽니다. 단계가 오르면 새 고객층이 해금됩니다.</p>
+    <div class="g-grid" id="g-customers"></div>
+  </section>
+
+  <!-- 4. 사고 -->
+  <section class="g-sec">
+    <h2><span class="num">4</span>사고 이벤트</h2>
+    <p class="lead">사고는 4가지 분야로 나뉩니다. 고객층에 따라 노출되는 사고 분야가 다르며,
+      재난 사고는 후반부에 큰 위협이 됩니다. <b>연구</b>로 각 분야의 사고 확률을 낮출 수 있습니다.</p>
+    <div class="g-grid" id="g-accidents"></div>
+  </section>
+
+  <!-- 5. 연구 -->
+  <section class="g-sec">
+    <h2><span class="num">5</span>연구 시스템</h2>
+    <p class="lead">매 사이클마다 <b>연구 포인트(RP)</b>가 쌓이고, 이벤트로도 얻습니다.
+      RP 로 기술을 연구해 사고 확률을 낮추고, 사고를 사전에 예측·방지하며, 수익을 높이세요.
+      상위 연구는 선행 연구가 필요합니다.</p>
+    <div class="g-grid" id="g-research"></div>
+  </section>
+
+  <!-- 6. 단계 -->
+  <section class="g-sec">
+    <h2><span class="num">6</span>성장 단계</h2>
+    <p class="lead">고객 수가 목표에 도달하면 다음 단계로 성장하며 새 지점과 콘텐츠가 열립니다.</p>
+    <div class="g-grid" id="g-stages" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+  </section>
+
+  <!-- 7. 엔딩 -->
+  <section class="g-sec">
+    <h2><span class="num">7</span>엔딩</h2>
+    <p class="lead">운영 결과에 따라 4가지 결말이 기다립니다.</p>
+    <div class="g-endings">
+      <div class="gend bad"><div class="tag">BAD ENDING</div><h3>회사 파산</h3>
+        <p>자본이 바닥나거나 신뢰도가 0이 되면 회사가 문을 닫습니다.</p></div>
+      <div class="gend normal"><div class="tag">NORMAL ENDING</div><h3>태양계 보험회사</h3>
+        <p>달 지점까지 운영하는 태양계 대표 보험사로 성장합니다.</p></div>
+      <div class="gend good"><div class="tag">GOOD ENDING</div><h3>은하 네트워크</h3>
+        <p>은하 전역에 보호망을 구축한 최대 보험 네트워크가 됩니다.</p></div>
+      <div class="gend true"><div class="tag">TRUE ENDING</div><h3>Galaxy Guardian</h3>
+        <p>Singularity Crisis 를 해결하고 전 우주 시민을 지켜낸 진정한 수호자. 칭호를 획득합니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 8. 조작 팁 -->
+  <section class="g-sec">
+    <h2><span class="num">8</span>조작 팁</h2>
+    <div class="g-tips">
+      <div class="gtip"><h4>마케팅</h4><p>「고객 유치」 버튼으로 크레딧을 써서 즉시 고객을 늘립니다.
+        고객이 많을수록 유치 비용이 오릅니다.</p></div>
+      <div class="gtip"><h4>보험료 슬라이더</h4><p>보험료를 올리면 1인당 수익이 늘지만 고객 증가가 느려지고
+        이탈이 생깁니다. 낮추면 빠르게 성장하지만 적자 위험이 커집니다.</p></div>
+      <div class="gtip"><h4>신뢰도</h4><p>사고가 많으면 신뢰도가 떨어지고, 0%가 되면 파산합니다.
+        사고를 줄이고 안정적으로 운영하면 서서히 회복됩니다.</p></div>
+      <div class="gtip"><h4>일시정지 · 속도</h4><p>상단 버튼으로 게임을 멈추거나 1×~3× 속도로 조절할 수 있습니다.
+        전략을 짤 땐 잠시 멈춰보세요.</p></div>
+      <div class="gtip"><h4>랜덤 이벤트</h4><p>긍정·부정 이벤트가 무작위로 발생합니다. 선택지에 따라
+        자금·신뢰도·고객이 달라지니 신중히 결정하세요.</p></div>
+      <div class="gtip"><h4>자동 저장</h4><p>진행 상황은 브라우저에 자동 저장됩니다. 언제든
+        「이어하기」로 돌아올 수 있습니다.</p></div>
+    </div>
+  </section>
+
+  <div class="g-foot">
+    <a class="g-play" href="index.html">▶ 지금 시작하기</a>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/svg.js"></script>
+<script src="js/guide.js"></script>
+<script>document.getElementById('g-logo-top').innerHTML = window.SVG.logo();</script>
+</body>
+</html>
